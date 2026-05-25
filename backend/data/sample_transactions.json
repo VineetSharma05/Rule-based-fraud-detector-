@@ -1,0 +1,74 @@
+[
+  {
+    "payer_id": "U1001",
+    "payee_id": "fraud_merchant",
+    "amount": 15000,
+    "timestamp": "2026-06-10T02:15:00",
+    "location": "Delhi",
+    "device_id": "D789",
+    "_note": "Should BLOCK — blacklisted merchant + unusual hour + high amount"
+  },
+  {
+    "payer_id": "U1002",
+    "payee_id": "grocery_mart",
+    "amount": 500,
+    "timestamp": "2026-06-10T10:00:00",
+    "location": "Bangalore",
+    "device_id": "D100",
+    "_note": "Should be SAFE — known merchant, small amount, normal hour"
+  },
+  {
+    "payer_id": "U1003",
+    "payee_id": "new_shop_xyz",
+    "amount": 28000,
+    "timestamp": "2026-06-10T03:30:00",
+    "location": "Mumbai",
+    "device_id": "D_brand_new",
+    "_note": "Should BLOCK — new device + new merchant + high amount + deep night"
+  },
+  {
+    "payer_id": "U1004",
+    "payee_id": "merchant_a",
+    "amount": 8000,
+    "timestamp": "2026-06-10T11:00:00",
+    "location": "Hyderabad",
+    "device_id": "D200",
+    "_note": "First transaction — SUSPICIOUS on new merchant + mid amount"
+  },
+  {
+    "payer_id": "U1004",
+    "payee_id": "merchant_b",
+    "amount": 8000,
+    "timestamp": "2026-06-10T11:02:00",
+    "location": "Hyderabad",
+    "device_id": "D200",
+    "_note": "Second transaction same user — velocity + merchant burst + repeated amount"
+  },
+  {
+    "payer_id": "U1004",
+    "payee_id": "merchant_c",
+    "amount": 8000,
+    "timestamp": "2026-06-10T11:04:00",
+    "location": "Hyderabad",
+    "device_id": "D200",
+    "_note": "Third rapid transaction — should escalate significantly"
+  },
+  {
+    "payer_id": "U1005",
+    "payee_id": "known_vendor",
+    "amount": 300,
+    "timestamp": "2026-06-10T09:00:00",
+    "location": "Chennai",
+    "device_id": "D300",
+    "_note": "SAFE baseline transaction"
+  },
+  {
+    "payer_id": "U1005",
+    "payee_id": "unknown_payee",
+    "amount": 35000,
+    "timestamp": "2026-06-10T09:30:00",
+    "location": "Delhi",
+    "device_id": "D300",
+    "_note": "Amount spike (>4x avg) + impossible geo shift Chennai→Delhi in 30 min + large amount"
+  }
+]
